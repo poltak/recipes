@@ -1,0 +1,100 @@
+{
+  "$schema": "../recipe.schema.json",
+  "title": "Snickerdoodles",
+  "description": "Butter cookies rolled in cinnamon sugar. Pull them from the oven when the edges turn light brown and the centres are still soft.",
+  "yield": "About 24 cookies (estimated 520 g baked)",
+  "tags": ["cookies", "cinnamon", "baking", "dessert"],
+  "source": { "name": "Handwritten Snickerdoodles recipe card" },
+  "ingredients": [
+    { "id": "butter", "name": "Butter", "amount": "113 g", "metric": "113 g", "note": "Softened", "group": "Dough" },
+    { "id": "sugar", "name": "White sugar", "amount": "200 g", "metric": "200 g", "group": "Dough" },
+    {
+      "id": "egg",
+      "name": "Egg",
+      "amount": "50 g",
+      "metric": "50 g",
+      "note": "1 large egg, weighed without the shell",
+      "group": "Dough"
+    },
+    { "id": "vanilla", "name": "Vanilla extract", "amount": "2.5 mL", "metric": "2.5 mL", "group": "Dough" },
+    { "id": "flour", "name": "Plain flour", "amount": "180 g", "metric": "180 g", "group": "Dough" },
+    { "id": "soda", "name": "Baking soda", "amount": "1.2 g", "metric": "1.2 g", "group": "Dough" },
+    { "id": "tartar", "name": "Cream of tartar", "amount": "0.75 g", "metric": "0.75 g", "group": "Dough" },
+    {
+      "id": "rolling",
+      "name": "White sugar",
+      "amount": "20 g",
+      "metric": "20 g",
+      "group": "Cinnamon sugar (suggested amounts)"
+    },
+    {
+      "id": "cinnamon",
+      "name": "Ground cinnamon",
+      "amount": "2 g",
+      "metric": "2 g",
+      "group": "Cinnamon sugar (suggested amounts)"
+    }
+  ],
+  "steps": [
+    {
+      "action": "Preheat to 190°C",
+      "text": "Heat the oven to 190°C conventional. Line baking trays with baking paper."
+    },
+    {
+      "id": "cream",
+      "action": "Cream until fluffy",
+      "inputs": ["butter", "sugar"],
+      "text": "Beat the softened butter and sugar together until pale and fluffy. Scrape down the sides of the bowl."
+    },
+    {
+      "id": "wet",
+      "action": "Beat in",
+      "inputs": ["cream", "egg", "vanilla"],
+      "text": "Beat in the egg and vanilla until evenly mixed."
+    },
+    {
+      "id": "dry",
+      "action": "Whisk together",
+      "inputs": ["flour", "soda", "tartar"],
+      "text": "In a separate bowl, whisk the flour, baking soda and cream of tartar together."
+    },
+    {
+      "id": "dough",
+      "action": "Mix gently",
+      "inputs": ["wet", "dry"],
+      "text": "Stir the dry ingredients into the butter mixture just until no dry flour remains."
+    },
+    {
+      "id": "balls",
+      "action": "Roll into balls",
+      "inputs": ["dough"],
+      "text": "Roll the dough into even balls. For 24 cookies, use about 23 g of dough each."
+    },
+    {
+      "id": "coating",
+      "action": "Mix",
+      "inputs": ["rolling", "cinnamon"],
+      "text": "Mix the coating sugar and cinnamon in a shallow bowl."
+    },
+    {
+      "id": "coated",
+      "action": "Roll to coat",
+      "inputs": ["balls", "coating"],
+      "text": "Roll each ball in the cinnamon sugar and space them well apart on the lined trays to allow for spreading."
+    },
+    {
+      "action": "Bake at 190°C",
+      "inputs": ["coated"],
+      "text": "Bake until the edges turn light brown. Let the cookies firm up on the tray before moving them to a wire rack to cool."
+    }
+  ],
+  "notes": [
+    "The card uses US measures. The conversion assumes 120 g per cup of plain flour and 200 g per cup of white sugar. Both baking soda and cream of tartar are ¼ teaspoon each.",
+    "The card gives no coating quantities, cookie count or baking time. The coating and portion size are suggestions. Use the colour of the edges to judge doneness.",
+    "Nutrition assumes all the coating sticks and the cooled batch weighs 520 g. For a more accurate kcal value per 100 g, divide 240,100 by the cooled batch weight in grams."
+  ],
+  "nutrition": [
+    { "per": "100 g", "kcal": 462, "protein": 5, "fat": 18.9, "carbs": 69.2, "sugar": 42.4, "fiber": 1.1 },
+    { "per": "1 cookie", "kcal": 100, "protein": 1.1, "fat": 4.1, "carbs": 15, "sugar": 9.2, "fiber": 0.25 }
+  ]
+}
