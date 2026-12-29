@@ -1,100 +1,1010 @@
 {
   "$schema": "../recipe.schema.json",
   "title": "Snickerdoodles",
-  "description": "Butter cookies rolled in cinnamon sugar. Pull them from the oven when the edges turn light brown and the centres are still soft.",
-  "yield": "About 24 cookies (estimated 520 g baked)",
+  "description": "Cinnamon sugar cookies with soft centres and lightly browned edges. Choose a dough, a butter method and a flavour.",
+  "yield": "About 24 cookies",
   "tags": ["cookies", "cinnamon", "baking", "dessert"],
   "source": { "name": "Handwritten Snickerdoodles recipe card" },
-  "ingredients": [
-    { "id": "butter", "name": "Butter", "amount": "113 g", "metric": "113 g", "note": "Softened", "group": "Dough" },
-    { "id": "sugar", "name": "White sugar", "amount": "200 g", "metric": "200 g", "group": "Dough" },
+  "choices": [
     {
-      "id": "egg",
+      "id": "base",
+      "label": "Dough",
+      "options": [
+        { "id": "card", "label": "Handwritten original" },
+        {
+          "id": "house",
+          "label": "Less sweet",
+          "note": "The tested batch with 140 g cane sugar and 33 g wholemeal flour."
+        },
+        {
+          "id": "fibre",
+          "label": "Higher fibre and protein",
+          "note": "Wholemeal flour, flaxseed, skim milk powder and Greek yogurt."
+        }
+      ]
+    },
+    {
+      "id": "butter",
+      "label": "Butter",
+      "options": [{ "id": "soft", "label": "Softened butter" }, { "id": "brown", "label": "Brown butter" }]
+    },
+    {
+      "id": "flavour",
+      "label": "Flavour",
+      "options": [
+        { "id": "plain", "label": "Cinnamon sugar" },
+        { "id": "dark", "label": "Dark chocolate chips" },
+        { "id": "mex", "label": "Mexican chocolate" },
+        { "id": "orange", "label": "Orange and dark chocolate" },
+        { "id": "nut", "label": "Toasted walnut and dark chocolate" },
+        { "id": "coffee", "label": "Espresso and dark chocolate" }
+      ]
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "butter-0",
+      "name": "Butter",
+      "amount": "113 g",
+      "metric": "113 g",
+      "when": { "base": "card" },
+      "group": "Dough"
+    },
+    {
+      "id": "sugar-1",
+      "name": "White sugar",
+      "amount": "200 g",
+      "metric": "200 g",
+      "when": { "base": "card" },
+      "group": "Dough"
+    },
+    {
+      "id": "butter-2",
+      "name": "Butter",
+      "amount": "113 g",
+      "metric": "113 g",
+      "when": { "base": "house" },
+      "group": "Dough"
+    },
+    {
+      "id": "sugar-3",
+      "name": "Yellow cane sugar",
+      "amount": "140 g",
+      "metric": "140 g",
+      "when": { "base": "house" },
+      "group": "Dough"
+    },
+    {
+      "id": "butter-4",
+      "name": "Butter",
+      "amount": "85 g",
+      "metric": "85 g",
+      "when": { "base": "fibre" },
+      "group": "Dough"
+    },
+    {
+      "id": "sugar-5",
+      "name": "Yellow cane sugar",
+      "amount": "140 g",
+      "metric": "140 g",
+      "when": { "base": "fibre" },
+      "group": "Dough"
+    },
+    {
+      "id": "egg-6",
       "name": "Egg",
       "amount": "50 g",
       "metric": "50 g",
-      "note": "1 large egg, weighed without the shell",
+      "note": "1 large egg without shell",
       "group": "Dough"
     },
-    { "id": "vanilla", "name": "Vanilla extract", "amount": "2.5 mL", "metric": "2.5 mL", "group": "Dough" },
-    { "id": "flour", "name": "Plain flour", "amount": "180 g", "metric": "180 g", "group": "Dough" },
-    { "id": "soda", "name": "Baking soda", "amount": "1.2 g", "metric": "1.2 g", "group": "Dough" },
-    { "id": "tartar", "name": "Cream of tartar", "amount": "0.75 g", "metric": "0.75 g", "group": "Dough" },
+    { "id": "vanilla-7", "name": "Vanilla extract", "amount": "2.5 mL", "metric": "2.5 mL", "group": "Dough" },
     {
-      "id": "rolling",
+      "id": "yogurt-8",
+      "name": "Greek yogurt",
+      "amount": "30 g",
+      "metric": "30 g",
+      "when": { "base": "fibre" },
+      "group": "Dough",
+      "recipe": "homemade-high-protein-greek-yogurt"
+    },
+    {
+      "id": "vinegar-9",
+      "name": "Vinegar (5% acidity)",
+      "amount": "8 g",
+      "metric": "8 g",
+      "when": { "base": "house" },
+      "group": "Dough"
+    },
+    {
+      "id": "vinegar-10",
+      "name": "Vinegar (5% acidity)",
+      "amount": "8 g",
+      "metric": "8 g",
+      "when": { "base": "fibre" },
+      "group": "Dough"
+    },
+    {
+      "id": "flour-11",
+      "name": "Plain flour",
+      "amount": "180 g",
+      "metric": "180 g",
+      "when": { "base": "card", "flavour": "plain" },
+      "group": "Dough"
+    },
+    {
+      "id": "flour-12",
+      "name": "Plain flour",
+      "amount": "180 g",
+      "metric": "180 g",
+      "when": { "base": "card", "flavour": "dark" },
+      "group": "Dough"
+    },
+    {
+      "id": "flour-13",
+      "name": "Plain flour",
+      "amount": "170 g",
+      "metric": "170 g",
+      "when": { "base": "card", "flavour": "mex" },
+      "group": "Dough"
+    },
+    {
+      "id": "flour-14",
+      "name": "Plain flour",
+      "amount": "180 g",
+      "metric": "180 g",
+      "when": { "base": "card", "flavour": "orange" },
+      "group": "Dough"
+    },
+    {
+      "id": "flour-15",
+      "name": "Plain flour",
+      "amount": "180 g",
+      "metric": "180 g",
+      "when": { "base": "card", "flavour": "nut" },
+      "group": "Dough"
+    },
+    {
+      "id": "flour-16",
+      "name": "Plain flour",
+      "amount": "180 g",
+      "metric": "180 g",
+      "when": { "base": "card", "flavour": "coffee" },
+      "group": "Dough"
+    },
+    {
+      "id": "soda-17",
+      "name": "Baking soda",
+      "amount": "1.2 g",
+      "metric": "1.2 g",
+      "when": { "base": "card" },
+      "group": "Dough"
+    },
+    {
+      "id": "flour-18",
+      "name": "Plain flour",
+      "amount": "147 g",
+      "metric": "147 g",
+      "when": { "base": "house", "flavour": "plain" },
+      "group": "Dough"
+    },
+    {
+      "id": "flour-19",
+      "name": "Plain flour",
+      "amount": "147 g",
+      "metric": "147 g",
+      "when": { "base": "house", "flavour": "dark" },
+      "group": "Dough"
+    },
+    {
+      "id": "flour-20",
+      "name": "Plain flour",
+      "amount": "137 g",
+      "metric": "137 g",
+      "when": { "base": "house", "flavour": "mex" },
+      "group": "Dough"
+    },
+    {
+      "id": "flour-21",
+      "name": "Plain flour",
+      "amount": "147 g",
+      "metric": "147 g",
+      "when": { "base": "house", "flavour": "orange" },
+      "group": "Dough"
+    },
+    {
+      "id": "flour-22",
+      "name": "Plain flour",
+      "amount": "147 g",
+      "metric": "147 g",
+      "when": { "base": "house", "flavour": "nut" },
+      "group": "Dough"
+    },
+    {
+      "id": "flour-23",
+      "name": "Plain flour",
+      "amount": "147 g",
+      "metric": "147 g",
+      "when": { "base": "house", "flavour": "coffee" },
+      "group": "Dough"
+    },
+    {
+      "id": "whole-24",
+      "name": "Wholemeal flour",
+      "amount": "33 g",
+      "metric": "33 g",
+      "when": { "base": "house" },
+      "group": "Dough"
+    },
+    {
+      "id": "soda-25",
+      "name": "Baking soda",
+      "amount": "0.6 g",
+      "metric": "0.6 g",
+      "when": { "base": "house" },
+      "group": "Dough"
+    },
+    {
+      "id": "flour-26",
+      "name": "Plain flour",
+      "amount": "90 g",
+      "metric": "90 g",
+      "when": { "base": "fibre", "flavour": "plain" },
+      "group": "Dough"
+    },
+    {
+      "id": "flour-27",
+      "name": "Plain flour",
+      "amount": "90 g",
+      "metric": "90 g",
+      "when": { "base": "fibre", "flavour": "dark" },
+      "group": "Dough"
+    },
+    {
+      "id": "flour-28",
+      "name": "Plain flour",
+      "amount": "80 g",
+      "metric": "80 g",
+      "when": { "base": "fibre", "flavour": "mex" },
+      "group": "Dough"
+    },
+    {
+      "id": "flour-29",
+      "name": "Plain flour",
+      "amount": "90 g",
+      "metric": "90 g",
+      "when": { "base": "fibre", "flavour": "orange" },
+      "group": "Dough"
+    },
+    {
+      "id": "flour-30",
+      "name": "Plain flour",
+      "amount": "90 g",
+      "metric": "90 g",
+      "when": { "base": "fibre", "flavour": "nut" },
+      "group": "Dough"
+    },
+    {
+      "id": "flour-31",
+      "name": "Plain flour",
+      "amount": "90 g",
+      "metric": "90 g",
+      "when": { "base": "fibre", "flavour": "coffee" },
+      "group": "Dough"
+    },
+    {
+      "id": "whole-32",
+      "name": "Wholemeal flour",
+      "amount": "70 g",
+      "metric": "70 g",
+      "when": { "base": "fibre" },
+      "group": "Dough"
+    },
+    {
+      "id": "soda-33",
+      "name": "Baking soda",
+      "amount": "0.6 g",
+      "metric": "0.6 g",
+      "when": { "base": "fibre" },
+      "group": "Dough"
+    },
+    {
+      "id": "tartar-34",
+      "name": "Cream of tartar",
+      "amount": "0.75 g",
+      "metric": "0.75 g",
+      "when": { "base": "card" },
+      "group": "Dough"
+    },
+    {
+      "id": "milk-35",
+      "name": "Skim milk powder",
+      "amount": "20 g",
+      "metric": "20 g",
+      "when": { "base": "fibre" },
+      "group": "Dough"
+    },
+    {
+      "id": "flax-36",
+      "name": "Ground flaxseed",
+      "amount": "10 g",
+      "metric": "10 g",
+      "when": { "base": "fibre" },
+      "group": "Dough"
+    },
+    {
+      "id": "mex-37",
+      "name": "Unsweetened cocoa powder",
+      "amount": "10 g",
+      "metric": "10 g",
+      "when": { "flavour": "mex" },
+      "group": "Dough"
+    },
+    {
+      "id": "chilli-38",
+      "name": "Cayenne pepper",
+      "when": { "flavour": "mex" },
+      "note": "A small pinch",
+      "group": "Dough"
+    },
+    {
+      "id": "coffee-39",
+      "name": "Instant espresso powder",
+      "amount": "3 g",
+      "metric": "3 g",
+      "when": { "flavour": "coffee" },
+      "group": "Dough"
+    },
+    {
+      "id": "choc-40",
+      "name": "70% dark chocolate chips",
+      "amount": "60 g",
+      "metric": "60 g",
+      "when": { "base": "card", "flavour": "dark" },
+      "note": "Or roughly chopped dark chocolate",
+      "group": "Mix-ins"
+    },
+    {
+      "id": "choc-41",
+      "name": "70% dark chocolate chips",
+      "amount": "60 g",
+      "metric": "60 g",
+      "when": { "base": "house", "flavour": "dark" },
+      "note": "Or roughly chopped dark chocolate",
+      "group": "Mix-ins"
+    },
+    {
+      "id": "choc-42",
+      "name": "70% dark chocolate chips",
+      "amount": "40 g",
+      "metric": "40 g",
+      "when": { "base": "fibre", "flavour": "dark" },
+      "note": "Or roughly chopped dark chocolate",
+      "group": "Mix-ins"
+    },
+    {
+      "id": "choc-43",
+      "name": "70% dark chocolate chips",
+      "amount": "60 g",
+      "metric": "60 g",
+      "when": { "base": "card", "flavour": "mex" },
+      "note": "Or roughly chopped dark chocolate",
+      "group": "Mix-ins"
+    },
+    {
+      "id": "choc-44",
+      "name": "70% dark chocolate chips",
+      "amount": "60 g",
+      "metric": "60 g",
+      "when": { "base": "house", "flavour": "mex" },
+      "note": "Or roughly chopped dark chocolate",
+      "group": "Mix-ins"
+    },
+    {
+      "id": "choc-45",
+      "name": "70% dark chocolate chips",
+      "amount": "40 g",
+      "metric": "40 g",
+      "when": { "base": "fibre", "flavour": "mex" },
+      "note": "Or roughly chopped dark chocolate",
+      "group": "Mix-ins"
+    },
+    {
+      "id": "choc-46",
+      "name": "70% dark chocolate chips",
+      "amount": "60 g",
+      "metric": "60 g",
+      "when": { "base": "card", "flavour": "orange" },
+      "note": "Or roughly chopped dark chocolate",
+      "group": "Mix-ins"
+    },
+    {
+      "id": "choc-47",
+      "name": "70% dark chocolate chips",
+      "amount": "60 g",
+      "metric": "60 g",
+      "when": { "base": "house", "flavour": "orange" },
+      "note": "Or roughly chopped dark chocolate",
+      "group": "Mix-ins"
+    },
+    {
+      "id": "choc-48",
+      "name": "70% dark chocolate chips",
+      "amount": "40 g",
+      "metric": "40 g",
+      "when": { "base": "fibre", "flavour": "orange" },
+      "note": "Or roughly chopped dark chocolate",
+      "group": "Mix-ins"
+    },
+    {
+      "id": "choc-49",
+      "name": "70% dark chocolate chips",
+      "amount": "50 g",
+      "metric": "50 g",
+      "when": { "base": "card", "flavour": "nut" },
+      "note": "Or roughly chopped dark chocolate",
+      "group": "Mix-ins"
+    },
+    {
+      "id": "choc-50",
+      "name": "70% dark chocolate chips",
+      "amount": "50 g",
+      "metric": "50 g",
+      "when": { "base": "house", "flavour": "nut" },
+      "note": "Or roughly chopped dark chocolate",
+      "group": "Mix-ins"
+    },
+    {
+      "id": "choc-51",
+      "name": "70% dark chocolate chips",
+      "amount": "50 g",
+      "metric": "50 g",
+      "when": { "base": "fibre", "flavour": "nut" },
+      "note": "Or roughly chopped dark chocolate",
+      "group": "Mix-ins"
+    },
+    {
+      "id": "choc-52",
+      "name": "70% dark chocolate chips",
+      "amount": "60 g",
+      "metric": "60 g",
+      "when": { "base": "card", "flavour": "coffee" },
+      "note": "Or roughly chopped dark chocolate",
+      "group": "Mix-ins"
+    },
+    {
+      "id": "choc-53",
+      "name": "70% dark chocolate chips",
+      "amount": "60 g",
+      "metric": "60 g",
+      "when": { "base": "house", "flavour": "coffee" },
+      "note": "Or roughly chopped dark chocolate",
+      "group": "Mix-ins"
+    },
+    {
+      "id": "choc-54",
+      "name": "70% dark chocolate chips",
+      "amount": "40 g",
+      "metric": "40 g",
+      "when": { "base": "fibre", "flavour": "coffee" },
+      "note": "Or roughly chopped dark chocolate",
+      "group": "Mix-ins"
+    },
+    {
+      "id": "orange-55",
+      "name": "Finely grated orange zest",
+      "amount": "4 g",
+      "metric": "4 g",
+      "when": { "flavour": "orange" },
+      "group": "Mix-ins"
+    },
+    {
+      "id": "nut-56",
+      "name": "Toasted walnuts",
+      "amount": "40 g",
+      "metric": "40 g",
+      "when": { "flavour": "nut" },
+      "note": "Cooled and chopped",
+      "group": "Mix-ins"
+    },
+    {
+      "id": "sugar-57",
       "name": "White sugar",
       "amount": "20 g",
       "metric": "20 g",
-      "group": "Cinnamon sugar (suggested amounts)"
+      "when": { "base": "card" },
+      "group": "Cinnamon sugar"
     },
     {
-      "id": "cinnamon",
-      "name": "Ground cinnamon",
-      "amount": "2 g",
-      "metric": "2 g",
-      "group": "Cinnamon sugar (suggested amounts)"
-    }
+      "id": "sugar-58",
+      "name": "Yellow cane sugar",
+      "amount": "15 g",
+      "metric": "15 g",
+      "when": { "base": "house" },
+      "group": "Cinnamon sugar"
+    },
+    {
+      "id": "sugar-59",
+      "name": "Yellow cane sugar",
+      "amount": "15 g",
+      "metric": "15 g",
+      "when": { "base": "fibre" },
+      "group": "Cinnamon sugar"
+    },
+    { "id": "cinnamon-60", "name": "Ground cinnamon", "amount": "2 g", "metric": "2 g", "group": "Cinnamon sugar" }
   ],
   "steps": [
     {
-      "action": "Preheat to 190°C",
-      "text": "Heat the oven to 190°C conventional. Line baking trays with baking paper."
+      "action": "Soften butter",
+      "text": "Let the butter soften until it takes a fingerprint and still holds its shape.",
+      "when": { "butter": "soft" }
+    },
+    {
+      "action": "Brown and cool butter",
+      "text": "Weigh the butter before heating. Melt over medium heat, stirring until the milk solids are golden brown and smell nutty. Immediately scrape everything into a bowl. Once cool, weigh again and stir in enough water to restore the starting weight. Chill and stir occasionally until soft and spreadable.",
+      "when": { "butter": "brown" }
+    },
+    {
+      "action": "Preheat oven",
+      "text": "Heat the oven to 190°C conventional or 170°C fan. Line trays with baking paper."
     },
     {
       "id": "cream",
-      "action": "Cream until fluffy",
-      "inputs": ["butter", "sugar"],
-      "text": "Beat the softened butter and sugar together until pale and fluffy. Scrape down the sides of the bowl."
-    },
-    {
-      "id": "wet",
-      "action": "Beat in",
-      "inputs": ["cream", "egg", "vanilla"],
-      "text": "Beat in the egg and vanilla until evenly mixed."
+      "action": "Cream butter and sugar",
+      "text": "Beat the prepared butter with the dough sugar until light and fluffy. Scrape down the bowl.",
+      "inputs": ["butter-0", "sugar-1", "butter-2", "sugar-3", "butter-4", "sugar-5"]
     },
     {
       "id": "dry",
-      "action": "Whisk together",
-      "inputs": ["flour", "soda", "tartar"],
-      "text": "In a separate bowl, whisk the flour, baking soda and cream of tartar together."
+      "action": "Whisk dry ingredients",
+      "text": "In a separate bowl, whisk all the dry dough ingredients together to distribute the baking soda evenly.",
+      "inputs": [
+        "flour-11",
+        "flour-12",
+        "flour-13",
+        "flour-14",
+        "flour-15",
+        "flour-16",
+        "soda-17",
+        "flour-18",
+        "flour-19",
+        "flour-20",
+        "flour-21",
+        "flour-22",
+        "flour-23",
+        "whole-24",
+        "soda-25",
+        "flour-26",
+        "flour-27",
+        "flour-28",
+        "flour-29",
+        "flour-30",
+        "flour-31",
+        "whole-32",
+        "soda-33",
+        "tartar-34",
+        "milk-35",
+        "flax-36",
+        "mex-37",
+        "chilli-38",
+        "coffee-39"
+      ]
+    },
+    {
+      "id": "wet",
+      "action": "Beat in liquids",
+      "text": "Beat the egg and vanilla into the butter mixture along with any other wet ingredients listed for this dough.",
+      "inputs": ["cream", "egg-6", "vanilla-7", "yogurt-8", "vinegar-9", "vinegar-10"]
     },
     {
       "id": "dough",
-      "action": "Mix gently",
-      "inputs": ["wet", "dry"],
-      "text": "Stir the dry ingredients into the butter mixture just until no dry flour remains."
+      "action": "Mix and fold",
+      "text": "Stir the dry mixture into the wet ingredients until a few flour streaks remain. Fold in any selected mix-ins and stop as soon as the flour disappears.",
+      "inputs": [
+        "wet",
+        "dry",
+        "choc-40",
+        "choc-41",
+        "choc-42",
+        "choc-43",
+        "choc-44",
+        "choc-45",
+        "choc-46",
+        "choc-47",
+        "choc-48",
+        "choc-49",
+        "choc-50",
+        "choc-51",
+        "choc-52",
+        "choc-53",
+        "choc-54",
+        "orange-55",
+        "nut-56"
+      ]
+    },
+    {
+      "id": "coat",
+      "action": "Mix cinnamon sugar",
+      "text": "Mix the coating sugar and cinnamon in a shallow bowl.",
+      "inputs": ["sugar-57", "sugar-58", "sugar-59", "cinnamon-60"]
     },
     {
       "id": "balls",
-      "action": "Roll into balls",
-      "inputs": ["dough"],
-      "text": "Roll the dough into even balls. For 24 cookies, use about 23 g of dough each."
+      "action": "Shape and coat",
+      "text": "Divide the dough into 24 equal portions. If too sticky to roll, chill for 20–30 minutes. Roll into balls, coat in cinnamon sugar and space well apart on the trays.",
+      "inputs": ["dough", "coat"]
     },
     {
-      "id": "coating",
-      "action": "Mix",
-      "inputs": ["rolling", "cinnamon"],
-      "text": "Mix the coating sugar and cinnamon in a shallow bowl."
-    },
-    {
-      "id": "coated",
-      "action": "Roll to coat",
-      "inputs": ["balls", "coating"],
-      "text": "Roll each ball in the cinnamon sugar and space them well apart on the lined trays to allow for spreading."
-    },
-    {
-      "action": "Bake at 190°C",
-      "inputs": ["coated"],
-      "text": "Bake until the edges turn light brown. Let the cookies firm up on the tray before moving them to a wire rack to cool."
+      "action": "Bake 8–11 min",
+      "text": "Start checking at 8 minutes. Take the cookies out when the edges are set and lightly golden and the centres still look soft. For cocoa dough, judge by the set edges. Leave on the tray for 5 minutes, then cool on a rack.",
+      "inputs": ["balls"]
     }
   ],
   "notes": [
-    "The card uses US measures. The conversion assumes 120 g per cup of plain flour and 200 g per cup of white sugar. Both baking soda and cream of tartar are ¼ teaspoon each.",
-    "The card gives no coating quantities, cookie count or baking time. The coating and portion size are suggestions. Use the colour of the edges to judge doneness.",
-    "Nutrition assumes all the coating sticks and the cooled batch weighs 520 g. For a more accurate kcal value per 100 g, divide 240,100 by the cooled batch weight in grams."
+    "The handwritten card specifies 375°F and lightly browned edges. Coating amounts, portion count and baking times are estimates.",
+    "The less sweet dough with softened butter and cinnamon sugar is the tested variation. The other adaptations are suggestions.",
+    "Nutrition assumes all the coating sticks and 24 equal cookies. Estimated cooled weights before mix-ins are 520 g for the original, 450 g for less sweet and 445 g for higher fibre. Brown butter assumes you restore the lost water."
   ],
   "nutrition": [
-    { "per": "100 g", "kcal": 462, "protein": 5, "fat": 18.9, "carbs": 69.2, "sugar": 42.4, "fiber": 1.1 },
-    { "per": "1 cookie", "kcal": 100, "protein": 1.1, "fat": 4.1, "carbs": 15, "sugar": 9.2, "fiber": 0.25 }
+    {
+      "when": { "base": "card", "flavour": "plain" },
+      "per": "100 g",
+      "kcal": 462,
+      "protein": 5,
+      "fat": 18.9,
+      "carbs": 69.2,
+      "sugar": 42.4,
+      "fiber": 1.1
+    },
+    {
+      "when": { "base": "card", "flavour": "plain" },
+      "per": "1 cookie",
+      "kcal": 100,
+      "protein": 1.1,
+      "fat": 4.1,
+      "carbs": 15,
+      "sugar": 9.2,
+      "fiber": 0.2
+    },
+    {
+      "when": { "base": "card", "flavour": "dark" },
+      "per": "100 g",
+      "kcal": 476,
+      "protein": 5.3,
+      "fat": 21.3,
+      "carbs": 66.8,
+      "sugar": 40.5,
+      "fiber": 2.1
+    },
+    {
+      "when": { "base": "card", "flavour": "dark" },
+      "per": "1 cookie",
+      "kcal": 115,
+      "protein": 1.3,
+      "fat": 5.2,
+      "carbs": 16.2,
+      "sugar": 9.8,
+      "fiber": 0.5
+    },
+    {
+      "when": { "base": "card", "flavour": "mex" },
+      "per": "100 g",
+      "kcal": 474,
+      "protein": 5.4,
+      "fat": 21.6,
+      "carbs": 66.5,
+      "sugar": 40.5,
+      "fiber": 2.7
+    },
+    {
+      "when": { "base": "card", "flavour": "mex" },
+      "per": "1 cookie",
+      "kcal": 114,
+      "protein": 1.3,
+      "fat": 5.2,
+      "carbs": 16.1,
+      "sugar": 9.8,
+      "fiber": 0.7
+    },
+    {
+      "when": { "base": "card", "flavour": "orange" },
+      "per": "100 g",
+      "kcal": 473,
+      "protein": 5.2,
+      "fat": 21.2,
+      "carbs": 66.5,
+      "sugar": 40.3,
+      "fiber": 2.2
+    },
+    {
+      "when": { "base": "card", "flavour": "orange" },
+      "per": "1 cookie",
+      "kcal": 115,
+      "protein": 1.3,
+      "fat": 5.2,
+      "carbs": 16.2,
+      "sugar": 9.8,
+      "fiber": 0.5
+    },
+    {
+      "when": { "base": "card", "flavour": "nut" },
+      "per": "100 g",
+      "kcal": 486,
+      "protein": 5.9,
+      "fat": 23.9,
+      "carbs": 63.7,
+      "sugar": 38.3,
+      "fiber": 2.3
+    },
+    {
+      "when": { "base": "card", "flavour": "nut" },
+      "per": "1 cookie",
+      "kcal": 123,
+      "protein": 1.5,
+      "fat": 6.1,
+      "carbs": 16.2,
+      "sugar": 9.7,
+      "fiber": 0.6
+    },
+    {
+      "when": { "base": "card", "flavour": "coffee" },
+      "per": "100 g",
+      "kcal": 475,
+      "protein": 5.3,
+      "fat": 21.2,
+      "carbs": 66.9,
+      "sugar": 40.3,
+      "fiber": 2.1
+    },
+    {
+      "when": { "base": "card", "flavour": "coffee" },
+      "per": "1 cookie",
+      "kcal": 115,
+      "protein": 1.3,
+      "fat": 5.2,
+      "carbs": 16.2,
+      "sugar": 9.8,
+      "fiber": 0.5
+    },
+    {
+      "when": { "base": "house", "flavour": "plain" },
+      "per": "100 g",
+      "kcal": 476,
+      "protein": 6,
+      "fat": 21.9,
+      "carbs": 65.2,
+      "sugar": 34.6,
+      "fiber": 1.9
+    },
+    {
+      "when": { "base": "house", "flavour": "plain" },
+      "per": "1 cookie",
+      "kcal": 89,
+      "protein": 1.1,
+      "fat": 4.1,
+      "carbs": 12.2,
+      "sugar": 6.5,
+      "fiber": 0.4
+    },
+    {
+      "when": { "base": "house", "flavour": "dark" },
+      "per": "100 g",
+      "kcal": 490,
+      "protein": 6.2,
+      "fat": 24.4,
+      "carbs": 62.9,
+      "sugar": 33.4,
+      "fiber": 3
+    },
+    {
+      "when": { "base": "house", "flavour": "dark" },
+      "per": "1 cookie",
+      "kcal": 104,
+      "protein": 1.3,
+      "fat": 5.2,
+      "carbs": 13.4,
+      "sugar": 7.1,
+      "fiber": 0.6
+    },
+    {
+      "when": { "base": "house", "flavour": "mex" },
+      "per": "100 g",
+      "kcal": 488,
+      "protein": 6.4,
+      "fat": 24.6,
+      "carbs": 62.5,
+      "sugar": 33.4,
+      "fiber": 3.6
+    },
+    {
+      "when": { "base": "house", "flavour": "mex" },
+      "per": "1 cookie",
+      "kcal": 104,
+      "protein": 1.4,
+      "fat": 5.2,
+      "carbs": 13.3,
+      "sugar": 7.1,
+      "fiber": 0.8
+    },
+    {
+      "when": { "base": "house", "flavour": "orange" },
+      "per": "100 g",
+      "kcal": 487,
+      "protein": 6.1,
+      "fat": 24.2,
+      "carbs": 62.6,
+      "sugar": 33.1,
+      "fiber": 3
+    },
+    {
+      "when": { "base": "house", "flavour": "orange" },
+      "per": "1 cookie",
+      "kcal": 104,
+      "protein": 1.3,
+      "fat": 5.2,
+      "carbs": 13.4,
+      "sugar": 7.1,
+      "fiber": 0.6
+    },
+    {
+      "when": { "base": "house", "flavour": "nut" },
+      "per": "100 g",
+      "kcal": 500,
+      "protein": 6.8,
+      "fat": 27.1,
+      "carbs": 59.6,
+      "sugar": 31.3,
+      "fiber": 3.1
+    },
+    {
+      "when": { "base": "house", "flavour": "nut" },
+      "per": "1 cookie",
+      "kcal": 113,
+      "protein": 1.5,
+      "fat": 6.1,
+      "carbs": 13.4,
+      "sugar": 7,
+      "fiber": 0.7
+    },
+    {
+      "when": { "base": "house", "flavour": "coffee" },
+      "per": "100 g",
+      "kcal": 489,
+      "protein": 6.2,
+      "fat": 24.2,
+      "carbs": 63,
+      "sugar": 33.2,
+      "fiber": 2.9
+    },
+    {
+      "when": { "base": "house", "flavour": "coffee" },
+      "per": "1 cookie",
+      "kcal": 105,
+      "protein": 1.3,
+      "fat": 5.2,
+      "carbs": 13.5,
+      "sugar": 7.1,
+      "fiber": 0.6
+    },
+    {
+      "when": { "base": "fibre", "flavour": "plain" },
+      "per": "100 g",
+      "kcal": 455,
+      "protein": 8.4,
+      "fat": 18.5,
+      "carbs": 65.9,
+      "sugar": 38.2,
+      "fiber": 3.1
+    },
+    {
+      "when": { "base": "fibre", "flavour": "plain" },
+      "per": "1 cookie",
+      "kcal": 84,
+      "protein": 1.6,
+      "fat": 3.4,
+      "carbs": 12.2,
+      "sugar": 7.1,
+      "fiber": 0.6
+    },
+    {
+      "when": { "base": "fibre", "flavour": "dark" },
+      "per": "100 g",
+      "kcal": 466,
+      "protein": 8.4,
+      "fat": 20.5,
+      "carbs": 64.2,
+      "sugar": 37,
+      "fiber": 3.7
+    },
+    {
+      "when": { "base": "fibre", "flavour": "dark" },
+      "per": "1 cookie",
+      "kcal": 94,
+      "protein": 1.7,
+      "fat": 4.1,
+      "carbs": 13,
+      "sugar": 7.5,
+      "fiber": 0.8
+    },
+    {
+      "when": { "base": "fibre", "flavour": "mex" },
+      "per": "100 g",
+      "kcal": 464,
+      "protein": 8.6,
+      "fat": 20.7,
+      "carbs": 63.8,
+      "sugar": 37,
+      "fiber": 4.4
+    },
+    {
+      "when": { "base": "fibre", "flavour": "mex" },
+      "per": "1 cookie",
+      "kcal": 94,
+      "protein": 1.7,
+      "fat": 4.2,
+      "carbs": 12.9,
+      "sugar": 7.5,
+      "fiber": 0.9
+    },
+    {
+      "when": { "base": "fibre", "flavour": "orange" },
+      "per": "100 g",
+      "kcal": 463,
+      "protein": 8.3,
+      "fat": 20.3,
+      "carbs": 63.9,
+      "sugar": 36.7,
+      "fiber": 3.8
+    },
+    {
+      "when": { "base": "fibre", "flavour": "orange" },
+      "per": "1 cookie",
+      "kcal": 94,
+      "protein": 1.7,
+      "fat": 4.1,
+      "carbs": 13,
+      "sugar": 7.5,
+      "fiber": 0.8
+    },
+    {
+      "when": { "base": "fibre", "flavour": "nut" },
+      "per": "100 g",
+      "kcal": 483,
+      "protein": 8.9,
+      "fat": 24.2,
+      "carbs": 60.1,
+      "sugar": 34.2,
+      "fiber": 4.1
+    },
+    {
+      "when": { "base": "fibre", "flavour": "nut" },
+      "per": "1 cookie",
+      "kcal": 108,
+      "protein": 2,
+      "fat": 5.4,
+      "carbs": 13.4,
+      "sugar": 7.6,
+      "fiber": 0.9
+    },
+    {
+      "when": { "base": "fibre", "flavour": "coffee" },
+      "per": "100 g",
+      "kcal": 466,
+      "protein": 8.4,
+      "fat": 20.3,
+      "carbs": 64.3,
+      "sugar": 36.8,
+      "fiber": 3.7
+    },
+    {
+      "when": { "base": "fibre", "flavour": "coffee" },
+      "per": "1 cookie",
+      "kcal": 95,
+      "protein": 1.7,
+      "fat": 4.1,
+      "carbs": 13.1,
+      "sugar": 7.5,
+      "fiber": 0.8
+    }
   ]
 }
